@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Pre-commit hook: escanea lo que está en stage buscando secretos.
+# Instalado por install.sh en .git/hooks/pre-commit
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+python3 -m secretscan.cli --repo "$REPO_ROOT" scan
+exit $?
